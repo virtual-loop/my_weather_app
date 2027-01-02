@@ -34,7 +34,7 @@ def health_check():
 
 @app.get("/weather")
 def get_weather(lat: float = 28.61, lon: float = 77.21):
-    url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
+    url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true&timezone=auto"
     response = requests.get(url)
     if response.status_code != 200:
         raise HTTPException(status_code=502, detail="Could not fetch weather data")
