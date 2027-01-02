@@ -19,3 +19,7 @@ def get_weather(lat: float = 28.61, lon: float = 77.21):
             "time": data["time"]
         }
     return {"error": "Could not fetch weather"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "service": "my_weather_app"}
